@@ -1,0 +1,55 @@
+{
+  "name": "@ductape/react",
+  "version": "0.0.1",
+  "description": "React hooks and components for Ductape",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --external react",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --external react --watch",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "dependencies": {
+    "@ductape/client": "file:../client"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "react": "^18.2.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "ductape",
+    "react",
+    "hooks",
+    "realtime",
+    "database",
+    "frontend"
+  ],
+  "author": "Ductape",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ductape-io/ductape.git",
+    "directory": "client-react"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
